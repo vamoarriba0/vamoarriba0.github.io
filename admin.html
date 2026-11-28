@@ -43,6 +43,9 @@
   .foto input:placeholder-shown{background:#fff8e1}
   .foto select{width:100%;border:0;border-top:1.5px solid var(--linea);padding:7px 4px;font-size:13px;font-weight:700;color:var(--azul-osc);background:#fff;text-align:center}
   .foto select.falta{background:#fff8e1}
+  .foto input.txt{font-size:13px;font-weight:700;text-align:left;padding:8px}
+  .foto input.talle:placeholder-shown{background:#fff8e1}
+  .foto textarea.desc{display:block;width:100%;border:0;border-top:1.5px solid var(--linea);padding:7px 8px;font:600 12.5px/1.3 inherit;font-family:inherit;color:var(--azul-osc);resize:vertical;background:#fff}
   .foto .unir{width:100%;border:0;border-top:1.5px solid var(--linea);background:#fff;color:var(--gris);font-size:11.5px;font-weight:800;padding:7px 2px;cursor:pointer}
   .foto .unir.on{background:var(--celeste);color:#fff}
   .foto.es-extra{border-style:dashed;border-color:var(--celeste)}
@@ -51,7 +54,7 @@
   .foto .ia.on{background:var(--sol);color:var(--azul-osc)}
   .sel{flex:1;border:1.5px solid var(--linea);border-radius:10px;padding:10px;font-size:15px;color:var(--azul-osc);background:#fff}
   .foto .x{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:16px;cursor:pointer}
-  .foto .estado{position:absolute;inset:0;bottom:136px;display:flex;align-items:center;justify-content:center;font-size:30px;background:rgba(255,255,255,.55)}
+  .foto .estado{position:absolute;inset:0 0 auto 0;aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;font-size:30px;background:rgba(255,255,255,.55)}
   .foto.ok{border-color:var(--verde)} .foto.error{border-color:var(--rojo)}
   .pie{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:12px 14px;box-shadow:0 -3px 12px rgba(18,62,117,.12);z-index:20}
   .progreso{height:8px;background:var(--celeste-claro);border-radius:99px;overflow:hidden;margin-bottom:8px;display:none}
@@ -213,9 +216,14 @@
     <p class="info">En el catálogo aparece con los días que faltan.</p>
     <input type="date" id="hViaje" class="sel" style="width:100%">
   </div>
+  <div class="card">
+    <h2>🛍 Promo Free Shop</h2>
+    <p class="info">Es el cartelito que cruza la pantalla cuando entran a Free Shop. Vacío = no se muestra.</p>
+    <input id="hPromo" class="sel" style="width:100%" maxlength="120" placeholder="Ej: Body Splash Victoria's Secret 2x$64.900">
+  </div>
   <button class="btn" onclick="guardarHorarios()">Guardar</button>
   <div style="height:8px"></div>
-  <button class="btn sec2" onclick="$('hCierre').value='';$('hCierreFecha').value='';$('hViaje').value='';guardarHorarios()">Sacar los dos del catálogo</button>
+  <button class="btn sec2" onclick="$('hCierre').value='';$('hCierreFecha').value='';$('hViaje').value='';guardarHorarios()">Sacar cierre y viaje del catálogo</button>
   <p class="info" id="hEstado" style="text-align:center"></p>
 </div>
 
@@ -233,6 +241,8 @@
   const img = (id, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
   let CLAVE = localStorage.getItem('va_clave') || '';
   let CATS = [], TIPOS = [], cat = '', fotos = [], subiendo = false, diasLista = 3;
+  let TIPOS_FREE = [];
+  const esc = s => String(s || '').replace(/[&"<>]/g, c => ({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]));
 
   /* ---------- Ingreso ---------- */
   function entrar(){
@@ -243,8 +253,8 @@
       if (!d.ok) { $('loginError').textContent = 'Clave incorrecta.'; localStorage.removeItem('va_clave'); return; }
       CLAVE = c; localStorage.setItem('va_clave', c);
       localStorage.setItem('va_admin', '1');       // este navegador no suma visitas
-      CATS = d.categorias; TIPOS = d.tipos || []; cat = '';
-      $('tipoTodas').innerHTML = '<option value="">Mismo tipo para todas…</option>' + TIPOS.map(t => `<option>${t}</option>`).join('');
+      CATS = d.categorias; TIPOS = d.tipos || []; TIPOS_FREE = d.tiposFree || []; cat = '';
+      pintarTipoTodas();
       $('login').style.display = 'none'; $('tabs').style.display = 'flex';
       pintarCats(); pintarRecientes(); tab('subir');
     }).catch(() => { $('loginError').textContent = 'No se pudo conectar. Revisá el link en config.js.'; });
@@ -360,14 +370,14 @@
   function cargarHorarios(){
     $('hEstado').textContent = 'Cargando…';
     fetch(`${API}?api=horarios&clave=${encodeURIComponent(CLAVE)}&t=${Date.now()}`).then(r => r.json()).then(d => {
-      $('hCierre').value = d.cierre || ''; $('hCierreFecha').value = d.cierreFecha || ''; $('hViaje').value = d.viaje || '';
+      $('hCierre').value = d.cierre || ''; $('hCierreFecha').value = d.cierreFecha || ''; $('hViaje').value = d.viaje || ''; $('hPromo').value = d.promo || '';
       $('hEstado').textContent = '';
     }).catch(() => { $('hEstado').textContent = 'No se pudo cargar.'; });
   }
   function guardarHorarios(){
     $('hEstado').textContent = 'Guardando…';
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ accion: 'horarios', clave: CLAVE, cierre: $('hCierre').value, cierreFecha: $('hCierreFecha').value, viaje: $('hViaje').value }) })
+      body: JSON.stringify({ accion: 'horarios', clave: CLAVE, cierre: $('hCierre').value, cierreFecha: $('hCierreFecha').value, viaje: $('hViaje').value, promo: $('hPromo').value }) })
       .then(r => r.json()).then(d => { if (!d.ok) throw 0; $('hEstado').textContent = '✅ Guardado. Ya se ve en el catálogo.'; })
       .catch(() => { $('hEstado').textContent = '⚠️ No se pudo guardar. Probá de nuevo.'; });
   }
@@ -376,7 +386,16 @@
   function pintarCats(){
     $('cats').innerHTML = CATS.map(c => `<button class="chip ${c===cat?'activo':''}" onclick="elegirCat('${c}')">${NOMBRE(c)}</button>`).join('');
   }
-  function elegirCat(c){ cat = c; pintarCats(); actualizarPie(); }
+  const tiposCat = () => cat === 'Free Shop' && TIPOS_FREE.length ? TIPOS_FREE : TIPOS;
+  function pintarTipoTodas(){
+    $('tipoTodas').innerHTML = `<option value="">${cat === 'Free Shop' ? 'Mismo tipo para todos…' : 'Mismo tipo para todas…'}</option>` + tiposCat().map(t => `<option>${t}</option>`).join('');
+  }
+  function elegirCat(c){
+    const antes = cat; cat = c; pintarCats(); pintarTipoTodas();
+    if ((antes === 'Free Shop') !== (c === 'Free Shop'))     // cambian las opciones de tipo
+      fotos.forEach(f => { if (f.estado !== 'ok' && !tiposCat().includes(f.tipo)) f.tipo = ''; });
+    if (fotos.length) pintarFotos(); else actualizarPie();
+  }
 
   $('archivos').addEventListener('change', e => {
     [...e.target.files].forEach(f => fotos.push({ file: f, url: URL.createObjectURL(f), precio: '', tipo: cat === 'Lentes' ? 'Lentes' : '', estado: '' }));
@@ -394,8 +413,10 @@
         ${f.extra ? `<div class="extra-lbl">📷 Otra foto de la anterior</div>` : `
         <input type="number" inputmode="numeric" placeholder="$ precio" value="${f.precio}" oninput="fotos[${i}].precio=this.value;actualizarPie()" ${f.estado==='ok'?'disabled':''}>
         <select class="${f.tipo?'':'falta'}" onchange="fotos[${i}].tipo=this.value;this.classList.toggle('falta',!this.value)" ${f.estado==='ok'?'disabled':''}>
-          <option value="">Tipo…</option>${TIPOS.map(t => `<option ${t===f.tipo?'selected':''}>${t}</option>`).join('')}
-        </select>`}
+          <option value="">Tipo…</option>${tiposCat().map(t => `<option ${t===f.tipo?'selected':''}>${t}</option>`).join('')}
+        </select>
+        ${cat === 'Stock' ? `<input class="txt talle" placeholder="Talle (ej: M, 38)" value="${esc(f.talle)}" oninput="fotos[${i}].talle=this.value" ${f.estado==='ok'?'disabled':''}>` : ''}
+        <textarea class="desc" rows="2" placeholder="📝 Descripción" maxlength="300" oninput="fotos[${i}].desc=this.value" ${f.estado==='ok'?'disabled':''}>${esc(f.desc)}</textarea>`}
         ${i > 0 && f.estado !== 'ok' ? `<button class="unir ${f.extra ? 'on' : ''}" onclick="fotos[${i}].extra=!fotos[${i}].extra;pintarFotos()">
           ${f.extra ? '✓ Unida · separar' : '🔗 Es de la anterior'}</button>` : ''}
         ${f.estado === 'ok' ? '' : `<button class="ia ${f.ia ? 'on' : ''}" onclick="toggleIA(${i})" ${f.iaCargando ? 'disabled' : ''}>
@@ -506,7 +527,7 @@
     try {
       const data = await achicar(f.ia || f.file);
       const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ accion: 'subir', clave: CLAVE, cat, precio: f.precio, tipo: f.tipo, de: de || '', data }) });
+        body: JSON.stringify({ accion: 'subir', clave: CLAVE, cat, precio: f.precio, tipo: f.tipo, talle: cat === 'Stock' ? (f.talle || '') : '', desc: f.desc || '', de: de || '', data }) });
       const d = await r.json();
       if (!d.ok) throw new Error(d.error || 'error');
       f.estado = 'ok'; f.codigo = d.codigo; if (!de) recordarPrecio(f.precio);

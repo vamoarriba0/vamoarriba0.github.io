@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Vamo' Arriba · Directo de Uruguay</title>
-<meta name="version" content="36">
+<meta name="version" content="37">
 <meta name="description" content="Ropa directo de Uruguay. Sin seña, envíos a todo el país.">
 <meta property="og:title" content="Vamo' Arriba · Directo de Uruguay 🇺🇾">
 <meta property="og:description" content="Mirá el catálogo y armá tu pedido. Sin seña.">
@@ -78,7 +78,17 @@
   .vpuntos i.on{background:#fff}
   .btn.sec{background:#fff;color:var(--azul);border:2px solid var(--azul)}
   .barra-sup{padding:8px 14px 10px;background:#eaf4fc}
-  .confianza{display:flex;flex-wrap:wrap;gap:6px}
+  .confianza{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+  .dato{font-size:12px;font-weight:600;color:var(--azul)}
+  .dato i{font-style:normal;color:var(--celeste-2);margin:0 2px}
+  .promo{overflow:hidden;white-space:nowrap;background:var(--azul-osc);color:#fff;font-weight:800;font-size:13.5px;padding:7px 0;margin:0 14px 10px;border-radius:999px}
+  .promo span{display:inline-block;padding-left:100%;animation:cruza 13s linear infinite}
+  @keyframes cruza{to{transform:translateX(-100%)}}
+  .subfiltros{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}
+  .subfiltros::-webkit-scrollbar{display:none}
+  .subfiltros .chip{font-size:12.5px;padding:5px 11px}
+  .talle-card{position:absolute;right:8px;bottom:96px;background:var(--azul-osc);color:#fff;font-weight:800;font-size:12.5px;padding:4px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .desc{font-size:14px;line-height:1.4;color:var(--azul-osc);background:var(--celeste-claro, #eef6fc);border-radius:12px;padding:10px 12px;margin:0 0 12px;white-space:pre-line}
   .tag{font-size:11.5px;font-weight:800;color:var(--azul);background:#fff;border:1.5px solid var(--celeste-2);
        border-radius:999px;padding:4px 9px}
   .tag.guia{background:var(--sol);border-color:var(--sol);color:var(--azul-osc);text-decoration:none}
@@ -239,8 +249,7 @@
   <div class="franjas"></div>
   <div class="barra-sup">
     <div class="confianza">
-      <span class="tag">✅ Sin seña</span>
-      <span class="tag">📦 Todo el país</span>
+      <span class="dato">✅ Sin seña <i>·</i> 📦 Envíos a todo el país</span>
       <a class="tag guia" href="guia.html">📏 Guía de talles</a>
     </div>
     <div id="zonaFiltros">
@@ -261,6 +270,7 @@
 <div id="reloj"></div>
 <div id="avisoPedido"></div>
 <div class="contador" id="contador"></div>
+<div id="extraCat"></div>
 <main class="grilla" id="grilla"><div class="cargando"><span class="mate"><svg width="90" height="90" xmlns="http://www.w3.org/2000/svg" viewBox="16 -4 124 124" aria-hidden="true">
   <g transform="translate(94 24) rotate(-118)">
     <rect x="-13" y="-26" width="26" height="56" rx="9" fill="#1d5aa6"/>
@@ -303,6 +313,7 @@
       <div><h3 id="aTit" class="mirtha-tit"></h3><p style="margin:0" id="aSub">Elegí talle y color</p>
         <button class="ver-combina" id="verCombina" onclick="$('combina').scrollIntoView({behavior:'smooth',block:'center'})">✨ Ver con qué combina ↓</button></div>
     </div>
+    <p class="desc" id="aDesc" style="display:none"></p>
     <div id="zonaTalle">
       <div class="err" id="errTalle"></div>
       <div class="talles" id="talles"></div>
@@ -399,6 +410,7 @@
   let favs = new Set(leerJSON('va_favs', []));
 
   const img = (id, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
+  const esc = s => String(s || "").replace(/[&"<>']/g, c => ({"&":"&amp;","\"":"&quot;","<":"&lt;",">":"&gt;","'":"&#39;"}[c]));
   const fmt = n => '$' + Number(n).toLocaleString('es-AR');
   document.addEventListener('error', e => {   // si una imagen no carga, prueba la alternativa de Drive
     const el = e.target;
@@ -480,7 +492,17 @@
     $('filtros').innerHTML = cats.map(c =>
       `<button class="chip ${c===categoria?'activo':''}" onclick="elegirCat('${c}')">${NOMBRE(c)}</button>`).join('');
   }
-  function elegirCat(c){ categoria = c; pintarFiltros(); pintar(); window.scrollTo({top:0}); }
+  let subTipo = '';
+  function elegirCat(c){ categoria = c; subTipo = ''; pintarFiltros(); pintar(); window.scrollTo({top:0}); }
+  function elegirSub(t){ subTipo = subTipo === t ? '' : t; pintar(); }
+  function pintarExtraCat(){                   // en Free Shop: cartel que cruza + filtro por tipo
+    if (categoria !== 'Free Shop') { $('extraCat').innerHTML = ''; return; }
+    const tipos = [...new Set(DATA.items.filter(i => i.cat === 'Free Shop' && i.t).map(i => i.t))];
+    $('extraCat').innerHTML =
+      (DATA.promo ? `<div class="promo"><span>🛍 ${esc(DATA.promo)} &nbsp;·&nbsp; ${esc(DATA.promo)} 🛍</span></div>` : '') +
+      (tipos.length > 1 ? `<div class="subfiltros"><button class="chip ${!subTipo?'activo':''}" onclick="elegirSub('')">Todo</button>${
+        tipos.map(t => `<button class="chip ${t===subTipo?'activo':''}" onclick="elegirSub('${esc(t)}')">${esc(t)}</button>`).join('')}</div>` : '');
+  }
 
   /* ---------- Buscador: entiende sinónimos y errores de tipeo ---------- */
   const SINONIMOS = {
@@ -495,7 +517,12 @@
     'Malla':    ['malla','bikini','biquini','traje de baño','trikini','enteriza','bombacha de baño','corpiño de baño'],
     'Zapatos':  ['zapato','zapatos','zapatilla','zapatillas','sandalia','sandalias','ojota','ojotas','bota','botas','botita','calzado','mocasin','mocasín','chancla','crocs'],
     'Cartera':  ['cartera','carteras','bolso','mochila','riñonera','rinonera','billetera','bandolera','morral','tote','neceser'],
-    'Lentes':   ['lentes','lente','anteojos','anteojo','gafas','lentes de sol']
+    'Lentes':   ['lentes','lente','anteojos','anteojo','gafas','lentes de sol'],
+    'Body Splash': ['body splash','splash','bodysplash','mist','victoria'],
+    'Perfumes': ['perfume','perfumes','fragancia','colonia','eau'],
+    'Chocolate': ['chocolate','chocolates','toblerone','milka','bombon','bombones'],
+    'Golosinas': ['golosina','golosinas','caramelo','caramelos','gomitas','chicle','chicles','dulce','dulces'],
+    'Alcohol':  ['alcohol','whisky','whiskey','vodka','gin','vino','licor','ron','bebida','bebidas','tequila','champagne'] 
   };
   const GRUPOS = [['Short','Pollera'], ['Buzo','Campera']];   // buscar uno trae también el otro
   const SOLO_EN_SU_CATEGORIA = ['Hombre', 'Free Shop'];        // no aparecen en "Todo", solo tocando su filtro
@@ -545,7 +572,8 @@
     let lista = DATA.items.filter(i =>
       ((categoria === 'Todo' && (buscando || !SOLO_EN_SU_CATEGORIA.includes(i.cat)))
         || i.cat === categoria || (categoria === '❤️ Favoritos' && favs.has(i.c)))
-      && coincide(i, q));
+      && coincide(i, q) && (!subTipo || categoria !== 'Free Shop' || i.t === subTipo));
+    pintarExtraCat();
     if (orden !== 'nuevo') {
       const s = orden === 'menor' ? 1 : -1;
       lista = lista.slice().sort((a,b) => a.p==null ? 1 : b.p==null ? -1 : s*(a.p-b.p));
@@ -567,6 +595,7 @@
         ${i.f && i.f.length ? `<span class="nfotos" onclick="ver('${i.c}')">📷 ${i.f.length + 1}</span>` : ''}
         <button class="fav" onclick="favorito('${i.c}', this)" aria-label="Favorito">${favs.has(i.c) ? '❤️' : '🤍'}</button>
         ${i.p ? `<span class="precio">${fmt(i.p)}</span>` : ''}
+        ${i.tl ? `<span class="talle-card">Talle ${esc(i.tl)}</span>` : ''}
         ${i.h ? `<span class="fuego">🔥 Pedida ${i.h} veces hoy</span>` : ''}
         <button class="compartir" onclick="compartir('${i.c}')" aria-label="Compartir">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
@@ -706,7 +735,7 @@
   };
   const norm = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
   const tablaDe = cat => norm(cat).startsWith('muj') ? TABLAS.mujer : norm(cat).startsWith('nin') ? TABLAS.nino : norm(cat).startsWith('beb') ? TABLAS.bebe : null;
-  const sinTalle = cat => (DATA.sinTalle || []).includes(cat) || /^(free|lente)/.test(norm(cat));
+  const sinTalle = cat => (DATA.sinTalle || []).includes(cat) || /^(free|lente|stock)/.test(norm(cat));
 
   function abrirAgregar(c){
     actual = porCodigo[c]; talleElegido = '';
@@ -721,7 +750,12 @@
       : `<span class="joya">${SENORA}</span><span>Como te ven, te tratan</span>`;
     pintarCombina();
     $('btnPedirYa').textContent = pedido.length ? `Pedir ahora (${pedido.length + 1} prendas) 🛍` : 'Pedir ahora 🛍';
-    $('aSub').textContent = st ? (actual.p ? fmt(actual.p) : 'Free Shop 🛍') : 'Elegí talle y color';
+    const esStock = actual.cat === 'Stock';
+    $('aSub').textContent = esStock
+      ? [actual.tl && 'Talle ' + actual.tl, actual.p && fmt(actual.p), '⚡ Entrega ya'].filter(Boolean).join(' · ')
+      : st ? (actual.p ? fmt(actual.p) : 'Free Shop 🛍') : 'Elegí talle y color';
+    $('aDesc').textContent = actual.ds || ''; $('aDesc').style.display = actual.ds ? 'block' : 'none';
+    $('color').style.display = esStock ? 'none' : 'block';          // es una prenda única: no hay que elegir nada
     $('color').placeholder = st ? 'Variante / color (opcional)' : 'Color (opcional)';
     pintarTalles();
     abrir('capaAgregar');
@@ -766,7 +800,8 @@
     return false;
   }
   function sumarActual(){
-    pedido.push({ c: actual.c, talle: $('talleLibre').value.trim() || talleElegido, color: $('color').value.trim() });
+    if (actual.cat === 'Stock' && pedido.some(p => p.c === actual.c)) return;   // prenda única: no se repite
+    pedido.push({ c: actual.c, talle: actual.tl || $('talleLibre').value.trim() || talleElegido, color: actual.cat === 'Stock' ? '' : $('color').value.trim() });
     guardarPedido();
   }
   function agregar(){
@@ -794,7 +829,7 @@
       <div class="item">
         <img src="${img(porCodigo[p.c].id,200)}" alt="">
         <div>${porCodigo[p.c].t || NOMBRE(porCodigo[p.c].cat)}${porCodigo[p.c].p ? ' · ' + fmt(porCodigo[p.c].p) : ''}
-          <small>${[p.talle && 'Talle ' + p.talle, p.color].filter(Boolean).join(' · ') || (sinTalle(porCodigo[p.c].cat) ? 'Free Shop' : 'Sin talle elegido')}</small></div>
+          <small>${[p.talle && 'Talle ' + p.talle, p.color].filter(Boolean).join(' · ') || (porCodigo[p.c].cat === 'Stock' ? 'Prenda única' : sinTalle(porCodigo[p.c].cat) ? 'Free Shop' : 'Sin talle elegido')}</small></div>
         <button onclick="quitar(${n})" aria-label="Quitar">×</button>
       </div>`).join('');
   }
