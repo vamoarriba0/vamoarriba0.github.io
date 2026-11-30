@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Vamo' Arriba · Directo de Uruguay</title>
-<meta name="version" content="37">
+<meta name="version" content="40">
 <meta name="description" content="Ropa directo de Uruguay. Sin seña, envíos a todo el país.">
 <meta property="og:title" content="Vamo' Arriba · Directo de Uruguay 🇺🇾">
 <meta property="og:description" content="Mirá el catálogo y armá tu pedido. Sin seña.">
@@ -66,9 +66,8 @@
   .volver{display:block;background:none;border:0;color:var(--azul);font-size:14px;font-weight:800;cursor:pointer;padding:0 0 10px;margin-top:-4px}
   .ver-combina{display:inline-block;margin-top:6px;border:0;background:var(--sol);color:var(--azul-osc);font-size:12px;font-weight:800;
     padding:5px 10px;border-radius:999px;cursor:pointer}
-  .card:has(.tick) .ya{left:42px}
-  .ya{position:absolute;top:8px;left:8px;background:var(--sol);color:var(--azul-osc);font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-  .nfotos{position:absolute;top:44px;left:8px;background:rgba(255,255,255,.95);color:var(--azul-osc);font-size:12px;font-weight:800;
+  .ya{background:var(--sol);color:var(--azul-osc);font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .nfotos{background:rgba(255,255,255,.95);color:var(--azul-osc);font-size:12px;font-weight:800;
          padding:3px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.15);cursor:pointer}
   .flecha{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);
           color:var(--azul);font-size:30px;font-weight:700;display:none;align-items:center;justify-content:center;cursor:pointer;padding-bottom:4px}
@@ -87,7 +86,12 @@
   .subfiltros{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}
   .subfiltros::-webkit-scrollbar{display:none}
   .subfiltros .chip{font-size:12.5px;padding:5px 11px}
-  .talle-card{position:absolute;right:8px;bottom:96px;background:var(--azul-osc);color:#fff;font-weight:800;font-size:12.5px;padding:4px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .talle-card{background:var(--azul-osc);color:#fff;font-weight:800;font-size:11.5px;line-height:1.25;padding:4px 9px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.15);max-width:100%;overflow-wrap:anywhere}
+  .etq{position:absolute;top:8px;left:8px;right:50px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none}
+  .etq .fe{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;white-space:nowrap}
+  .etq .nfotos,.etq .tick{pointer-events:auto}
+  .para-card{display:inline-flex;align-items:center;gap:2px;background:#fff;border-radius:999px;padding:3px 8px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .para-card svg{width:16px;height:21px;display:block}
   .desc{font-size:14px;line-height:1.4;color:var(--azul-osc);background:var(--celeste-claro, #eef6fc);border-radius:12px;padding:10px 12px;margin:0 0 12px;white-space:pre-line}
   .tag{font-size:11.5px;font-weight:800;color:var(--azul);background:#fff;border:1.5px solid var(--celeste-2);
        border-radius:999px;padding:4px 9px}
@@ -131,7 +135,7 @@
   .play{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;
         background:rgba(29,90,166,.85);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;pointer-events:none;border:3px solid #fff}
   .quiero{width:100%;border:0;background:#3f97dc;color:#fff;font-weight:800;font-size:13.5px;padding:11px 2px;white-space:nowrap;cursor:pointer;border-top:3px solid #9fcdf0;text-shadow:0 1px 1px rgba(18,62,117,.35)}
-  .tick{position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:50%;background:var(--azul);color:#fff;
+  .tick{flex:none;width:28px;height:28px;border-radius:50%;background:var(--azul);color:#fff;
         font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
   .quiero{display:flex;align-items:center;justify-content:center;gap:5px}
   .glam{display:inline-block;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%20%3Cpath%20d%3D%22M12%2058%20C8%2036%2012%208%2032%208%20C52%208%2056%2036%2052%2058%20Z%22%20fill%3D%22%23f7e08a%22/%3E%20%20%3Cpath%20d%3D%22M16%2056%20C14%2040%2016%2020%2024%2014%20C20%2026%2020%2044%2022%2056%20Z%22%20fill%3D%22%23fff0b3%22/%3E%20%20%3Cellipse%20cx%3D%2232%22%20cy%3D%2232%22%20rx%3D%2212.5%22%20ry%3D%2215%22%20fill%3D%22%23f6cfae%22/%3E%20%20%3Cpath%20d%3D%22M19.5%2028%20C21%2016%2034%2013%2044.5%2026%20C40%2020%2028%2018%2019.5%2028%20Z%22%20fill%3D%22%23f7e08a%22/%3E%20%20%3Crect%20x%3D%2219%22%20y%3D%2228%22%20width%3D%2211.5%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%231b1b1b%22/%3E%20%20%3Crect%20x%3D%2233.5%22%20y%3D%2228%22%20width%3D%2211.5%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%231b1b1b%22/%3E%20%20%3Cpath%20d%3D%22M30.5%2031%20h3%22%20stroke%3D%22%231b1b1b%22%20stroke-width%3D%221.6%22/%3E%20%20%3Cpath%20d%3D%22M21%2030%20l3%20-1%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22/%3E%20%20%3Cpath%20d%3D%22M35.5%2030%20l3%20-1%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22/%3E%20%20%3Cpath%20d%3D%22M27%2041%20q2.5%20-2%205%20-0.5%20q2.5%20-1.5%205%200.5%20q-2.5%203.5%20-5%203.5%20q-2.5%200%20-5%20-3.5%20Z%22%20fill%3D%22%23e3123d%22/%3E%20%20%3Cg%20transform%3D%22translate%2843%2040%29%22%3E%20%20%20%20%3Cpath%20d%3D%22M3%206%20h14%20l-1.5%2016%20h-11%20Z%22%20fill%3D%22%23ff5fa2%22%20stroke%3D%22%23c2186b%22%20stroke-width%3D%22.8%22/%3E%20%20%20%20%3Cpath%20d%3D%22M6.5%207%20v-2.5%20a3.5%203.5%200%200%201%207%200%20v2.5%22%20fill%3D%22none%22%20stroke%3D%22%23c2186b%22%20stroke-width%3D%221.4%22/%3E%20%20%3C/g%3E%3C/svg%3E") center/contain no-repeat;flex:0 0 auto}
@@ -151,6 +155,29 @@
   .barra span{background:#fff;color:var(--azul);font-weight:800;border-radius:999px;padding:7px 14px;font-size:14px}
 
   /* ---------- Ventanas ---------- */
+  .destacadas{display:flex;gap:14px;overflow-x:auto;padding:12px 14px 4px;scrollbar-width:none}
+  .destacadas::-webkit-scrollbar{display:none}
+  .dest{flex:none;width:72px;border:0;background:none;padding:0;cursor:pointer;text-align:center;font:inherit}
+  .dest .aro{width:70px;height:70px;border-radius:50%;padding:3px;background:conic-gradient(var(--sol),#3f97dc,var(--azul-osc),var(--sol))}
+  .dest.vista .aro{background:#c9d6e3}
+  .dest .aro img,.dest .aro .ico{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;display:block;background:#eaf4fc}
+  .dest .aro .ico{display:flex;align-items:center;justify-content:center;font-size:28px}
+  .dest span{display:block;font-size:11.5px;font-weight:700;color:var(--azul-osc);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hist{position:fixed;inset:0;background:#000;z-index:70;display:none;flex-direction:column;user-select:none;-webkit-user-select:none;touch-action:none}
+  .hist.abierta{display:flex}
+  .hist .barras{display:flex;gap:3px;padding:10px 10px 0}
+  .hist .barras i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+  .hist .barras i b{display:block;height:100%;width:0;background:#fff}
+  .hist .cab{display:flex;align-items:center;gap:9px;padding:10px 12px;color:#fff;font-weight:800;font-size:14px}
+  .hist .cab img{width:34px;height:34px;border-radius:50%;background:#fff;padding:2px}
+  .hist .cab small{font-weight:600;opacity:.75;margin-left:4px}
+  .hist .cab .x{margin-left:auto;background:none;border:0;color:#fff;font-size:30px;line-height:1;padding:0 4px;cursor:pointer}
+  .hist .foto-h{flex:1;position:relative;overflow:hidden}
+  .hist .foto-h img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .hist .pie-h{padding:12px 14px 22px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+  .hist .info-h{display:flex;gap:8px;align-items:center;color:#fff;font-weight:800;font-size:15px;flex-wrap:wrap}
+  .hist .info-h .pp{background:#fff;color:var(--azul-osc);border-radius:999px;padding:4px 11px}
+  .hist .quiero-h{border:0;border-radius:14px;background:#3f97dc;color:#fff;font:inherit;font-weight:800;font-size:16px;padding:14px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
   .capa{position:fixed;inset:0;background:rgba(18,62,117,.88);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
   .capa.abierta{display:flex}
   .visor img{max-width:100%;max-height:88vh;border-radius:12px}
@@ -266,6 +293,7 @@
   </div>
 </header>
 
+<div class="destacadas" id="destacadas"></div>
 <div id="viaje"></div>
 <div id="reloj"></div>
 <div id="avisoPedido"></div>
@@ -302,6 +330,18 @@
   <button class="flecha izq" id="vPrev" onclick="event.stopPropagation();moverFoto(-1)" aria-label="Anterior">‹</button>
   <button class="flecha der" id="vNext" onclick="event.stopPropagation();moverFoto(1)" aria-label="Siguiente">›</button>
   <div class="vpuntos" id="vPuntos"></div>
+</div>
+
+<!-- Destacadas tipo historias de Instagram -->
+<div class="hist" id="capaHist">
+  <div class="barras" id="hBarras"></div>
+  <div class="cab"><img src="logo.png" alt=""><span id="hTit"></span><small id="hNum"></small>
+    <button class="x" onclick="cerrar('capaHist')" aria-label="Cerrar">×</button></div>
+  <div class="foto-h" id="hZona"><img id="hImg" alt=""></div>
+  <div class="pie-h">
+    <div class="info-h" id="hInfo"></div>
+    <button class="quiero-h" onclick="quieroDesdeHist()">Lo veo y lo quiero<span class="glam"></span></button>
+  </div>
 </div>
 
 <!-- Agregar prenda -->
@@ -368,6 +408,7 @@
   <ellipse cx="42" cy="92" rx="4" ry="9" fill="#a8723b" opacity=".6"/>
 </svg>
     <h3 id="listoTit" style="margin-top:6px">¡Vamo' Arriba con ese pedido! 💪</h3>
+    <p id="listoAviso" style="font-size:13.5px;font-weight:700;color:#b9461f;margin:0"></p>
     <p style="font-size:15px;color:var(--azul-osc)">Recibimos tu pedido. <b>Te escribimos por DM en un ratito</b> para coordinar.</p>
     <p>Mientras, cebate un mate 🧉</p>
     <button class="btn" onclick="cerrar('capaListo')">Seguir mirando</button>
@@ -430,7 +471,7 @@
         $('linkPerfil').href = 'https://www.instagram.com/' + DATA.ig + '/';
         pedido = pedido.filter(x => porCodigo[x.c]);
         if (PEDIDO) { pintarVistaPedido(); return; }
-        pintarFiltros(); pintar(); guardarPedido(); pintarViaje(); pintarReloj();
+        pintarFiltros(); pintar(); guardarPedido(); pintarViaje(); pintarReloj(); pintarDestacadas();
         if (primeraVez) {
           primeraVez = false;
           setInterval(pintarReloj, 30000);
@@ -488,7 +529,10 @@
   /* ---------- Filtros y grilla ---------- */
   const NOMBRE = c => c === 'Niño' ? 'Infantil' : c === 'Stock' ? '⚡ Stock' : c;      // cómo se muestra cada categoría
   function pintarFiltros(){
-    const cats = ['Todo', '❤️ Favoritos', ...DATA.categorias];
+    const ORDEN = ['Stock', 'Mujer', 'Niño', 'Bebé', 'Hombre', 'Accesorios', 'Free Shop'];
+    const FIJAS = ['Mujer', 'Niño', 'Hombre', 'Accesorios'];   // se ven siempre, aunque todavía no tengan nada
+    const hay = new Set([...DATA.categorias, ...FIJAS]);
+    const cats = ['Todo', '❤️ Favoritos', ...ORDEN.filter(c => hay.has(c)), ...DATA.categorias.filter(c => !ORDEN.includes(c))];
     $('filtros').innerHTML = cats.map(c =>
       `<button class="chip ${c===categoria?'activo':''}" onclick="elegirCat('${c}')">${NOMBRE(c)}</button>`).join('');
   }
@@ -518,6 +562,10 @@
     'Zapatos':  ['zapato','zapatos','zapatilla','zapatillas','sandalia','sandalias','ojota','ojotas','bota','botas','botita','calzado','mocasin','mocasín','chancla','crocs'],
     'Cartera':  ['cartera','carteras','bolso','mochila','riñonera','rinonera','billetera','bandolera','morral','tote','neceser'],
     'Lentes':   ['lentes','lente','anteojos','anteojo','gafas','lentes de sol'],
+    'Bijou':    ['bijou','bijouterie','aros','aro','collar','collares','pulsera','pulseras','anillo','anillos','colgante'],
+    'Gorro':    ['gorro','gorros','gorra','gorras','sombrero','piluso','vincha','vinchas','hebilla','hebillas'],
+    'Cinturón': ['cinturon','cinturones','cinto'],
+    'Medias':   ['medias','media','soquetes','soquete','calcetines'],
     'Body Splash': ['body splash','splash','bodysplash','mist','victoria'],
     'Perfumes': ['perfume','perfumes','fragancia','colonia','eau'],
     'Chocolate': ['chocolate','chocolates','toblerone','milka','bombon','bombones'],
@@ -525,7 +573,7 @@
     'Alcohol':  ['alcohol','whisky','whiskey','vodka','gin','vino','licor','ron','bebida','bebidas','tequila','champagne'] 
   };
   const GRUPOS = [['Short','Pollera'], ['Buzo','Campera']];   // buscar uno trae también el otro
-  const SOLO_EN_SU_CATEGORIA = ['Hombre', 'Free Shop'];        // no aparecen en "Todo", solo tocando su filtro
+  const SOLO_EN_SU_CATEGORIA = ['Free Shop'];                  // no aparece en "Todo", solo tocando su filtro
 
   function distancia(a, b){                    // cuántas letras hay que cambiar (errores de tipeo)
     const m = a.length, n = b.length, d = Array.from({length: m + 1}, (_, i) => [i]);
@@ -552,7 +600,39 @@
     return [...encontrados];
   }
   // Busca por el tipo de prenda cargado en cada foto (no por la categoría)
+  // muñequitos (mismo color; ella con vestido, él con pantalón). Chicos: cabeza más grande.
+  const fig = (ella, chico) => {
+    const r = chico ? 4.2 : 3.4, cy = chico ? 5 : 4.2, y0 = chico ? 10 : 8.6;
+    return `<svg viewBox="0 0 20 26" aria-hidden="true"><circle cx="10" cy="${cy}" r="${r}" fill="#1d5aa6"/>` + (ella
+      ? `<path d="M10 ${y0} L16.8 ${chico ? 20 : 19.5} H3.2 Z" fill="#1d5aa6"/><rect x="6.6" y="19.5" width="2.2" height="6" rx="1" fill="#1d5aa6"/><rect x="11.2" y="19.5" width="2.2" height="6" rx="1" fill="#1d5aa6"/>`
+      : `<rect x="5" y="${y0}" width="10" height="${chico ? 8 : 9}" rx="2.6" fill="#1d5aa6"/><rect x="5.4" y="${y0 + 6}" width="3.8" height="${chico ? 9 : 10.5}" rx="1.5" fill="#1d5aa6"/><rect x="10.8" y="${y0 + 6}" width="3.8" height="${chico ? 9 : 10.5}" rx="1.5" fill="#1d5aa6"/>`) + '</svg>';
+  };
+  const ETQ_PARA = { Nena: ['Nena', fig(1,1)], Nene: ['Nene', fig(0,1)], Mujer: ['Mujer', fig(1,0)], Hombre: ['Hombre', fig(0,0)] };
+  const iconoPara = (g, cat) => {
+    if (ETQ_PARA[g]) return `<span class="para-card" title="${ETQ_PARA[g][0]}">${ETQ_PARA[g][1]}</span>`;
+    if (g !== 'Unisex') return '';
+    const chicos = ['Niño', 'Bebé'].includes(cat);
+    return `<span class="para-card" title="Unisex">${fig(1, chicos)}${fig(0, chicos)}</span>`;
+  };
+  const textoPara = (g, cat) => g === 'Unisex' ? 'Unisex' : g ? 'Para ' + g.toLowerCase() : '';
+  const PAL_PARA = { Nena: ['nena','nenas','nenita','nenitas','nina','ninas','chica','chicas','nenaa'],
+                     Nene: ['nene','nenes','nenito','nenitos','varon','varones','chico','chicos'], Unisex: ['unisex'] };
+  function paraDe(q){                         // qué género pidió en el buscador (o null)
+    const w = norm(q || '').split(/[\s,]+/);
+    return Object.keys(PAL_PARA).find(k => PAL_PARA[k].some(p => w.includes(p))) || null;
+  }
   function coincide(i, q){
+    if (!q || !q.trim()) return true;
+    const pg = paraDe(q);
+    if (pg) {
+      const okPara = pg === 'Unisex' ? i.g === 'Unisex' : (i.g === pg || i.g === 'Unisex');
+      if (!okPara) return false;
+      const resto = norm(q).split(/[\s,]+/).filter(w => w && !Object.values(PAL_PARA).flat().includes(w)).join(' ');
+      return !resto || coincideTipo(i, resto);
+    }
+    return coincideTipo(i, q);
+  }
+  function coincideTipo(i, q){
     if (!q || !q.trim()) return true;
     const Q = q.trim().toUpperCase();
     if (/^[A-Z]{1,2}\d{1,4}$/.test(Q)) return i.c.includes(Q);             // código, ej: M045
@@ -562,7 +642,8 @@
   function pistaBusqueda(q){
     if (!q || /^[A-Za-z]{1,2}\d/.test(q.trim())) return '';
     const t = [...new Set(norm(q).split(/[\s,]+/).flatMap(tiposDe))];
-    return t.length ? 'Mostrando: ' + t.join(', ') : '';
+    const pg = paraDe(q), ps = pg ? (pg === 'Unisex' ? 'unisex' : 'para ' + pg.toLowerCase()) : '';
+    return t.length ? 'Mostrando: ' + t.join(', ') + (ps ? ' · ' + ps : '') : ps ? 'Mostrando: ' + ps : '';
   }
 
   function pintar(){
@@ -574,6 +655,7 @@
         || i.cat === categoria || (categoria === '❤️ Favoritos' && favs.has(i.c)))
       && coincide(i, q) && (!subTipo || categoria !== 'Free Shop' || i.t === subTipo));
     pintarExtraCat();
+    $('destacadas').style.display = categoria === 'Todo' && !buscando && GRUPOS_D.length ? 'flex' : 'none';
     if (orden !== 'nuevo') {
       const s = orden === 'menor' ? 1 : -1;
       lista = lista.slice().sort((a,b) => a.p==null ? 1 : b.p==null ? -1 : s*(a.p-b.p));
@@ -583,6 +665,8 @@
     if (!lista.length) {
       $('grilla').innerHTML = categoria === '❤️ Favoritos'
         ? '<div class="vacio">Todavía no guardaste favoritos.<br>Tocá el 🤍 de las prendas que te gusten.</div>'
+        : !q && !DATA.items.some(i => i.cat === categoria) && categoria !== 'Todo'
+        ? `<div class="vacio">Muy pronto vas a ver ${NOMBRE(categoria) === 'Accesorios' ? 'accesorios' : 'prendas'} acá 👀${DATA.viaje ? '<br>Estamos preparando el próximo viaje a Uruguay 🇺🇾' : ''}</div>`
         : `<div class="vacio">No encontramos prendas con ese filtro 🙈${q ? '<br>Probá con otra palabra, o escribinos y te lo buscamos 🧉' : ''}</div>`;
       return;
     }
@@ -591,16 +675,18 @@
       <div class="card">
         <img class="foto" loading="lazy" src="${img(i.id,500)}" alt="" onclick="ver('${i.c}')">
         ${i.v ? '<span class="play">▶</span>' : ''}
-        ${i.cat === 'Stock' ? '<span class="ya">⚡ Entrega ya</span>' : ''}
-        ${i.f && i.f.length ? `<span class="nfotos" onclick="ver('${i.c}')">📷 ${i.f.length + 1}</span>` : ''}
+        <div class="etq">
+          <div class="fe">${enPedido.has(i.c) ? '<span class="tick" title="En tu pedido">✓</span>' : ''}${i.cat === 'Stock' ? '<span class="ya">⚡ Entrega ya</span>' : ''}</div>
+          ${iconoPara(i.g, i.cat)}
+          ${i.f && i.f.length ? `<span class="nfotos" onclick="ver('${i.c}')">📷 ${i.f.length + 1}</span>` : ''}
+          ${i.tl ? `<span class="talle-card">${stockVarios(i) ? 'Talles' : 'Talle'} ${esc(i.tl)}</span>` : ''}
+        </div>
         <button class="fav" onclick="favorito('${i.c}', this)" aria-label="Favorito">${favs.has(i.c) ? '❤️' : '🤍'}</button>
         ${i.p ? `<span class="precio">${fmt(i.p)}</span>` : ''}
-        ${i.tl ? `<span class="talle-card">Talle ${esc(i.tl)}</span>` : ''}
         ${i.h ? `<span class="fuego">🔥 Pedida ${i.h} veces hoy</span>` : ''}
         <button class="compartir" onclick="compartir('${i.c}')" aria-label="Compartir">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
         </button>
-        ${enPedido.has(i.c) ? '<span class="tick" title="En tu pedido">✓</span>' : ''}
         <button class="quiero" onclick="abrirAgregar('${i.c}')">
           Lo veo y lo quiero<span class="glam"></span></button>
       </div>`).join('');
@@ -684,6 +770,98 @@
     if (capaAbierta) { ocultar(capaAbierta); capaAbierta = null; }
   });
 
+  /* ---------- Destacadas: un círculo por viaje (y uno de Stock), como en Instagram ---------- */
+  let GRUPOS_D = [], hG = 0, hPos = 0, hT0 = 0, hPausa = false, hPausaDesde = 0, hRaf = 0;
+  const DUR_H = 5000;
+  function armarGrupos(){
+    const G = [];
+    const stock = DATA.items.filter(i => i.cat === 'Stock');
+    if (stock.length) G.push({ key: 'stock', tit: '⚡ Stock', items: stock });
+    // viajes: días de subida seguidos (hasta 3 días de diferencia) forman un mismo viaje
+    const resto = DATA.items.filter(i => i.cat !== 'Stock' && i.a && i.a !== '0');
+    const dias = [...new Set(resto.map(i => i.a))].sort().reverse();
+    const aFecha = a => new Date(+a.slice(0,4), +a.slice(4,6) - 1, +a.slice(6,8));
+    let actual = null;
+    dias.forEach(d => {
+      if (actual && (aFecha(actual.desde) - aFecha(d)) / 86400000 <= 3) { actual.dias.push(d); actual.desde = d; }
+      else { actual = { dias: [d], desde: d }; G.push(actual); }
+    });
+    G.forEach(g => {
+      if (g.key) return;
+      g.items = resto.filter(i => g.dias.includes(i.a));
+      const f = aFecha(g.desde);
+      g.tit = 'Viaje ' + f.getDate() + '/' + (f.getMonth() + 1);
+      g.key = 'v' + g.desde;
+    });
+    return G.slice(0, 8);
+  }
+  function vistas(){ try { return JSON.parse(localStorage.getItem('va_hist') || '{}'); } catch (e) { return {}; } }
+  function pintarDestacadas(){
+    GRUPOS_D = armarGrupos();
+    const V = vistas();
+    $('destacadas').innerHTML = GRUPOS_D.map((g, n) => `
+      <button class="dest ${V[g.key] >= g.items.length ? 'vista' : ''}" onclick="abrirHist(${n})">
+        <div class="aro"><img src="${img(g.items[0].id, 200)}" alt=""></div><span>${esc(g.tit)}</span></button>`).join('');
+    $('destacadas').style.display = categoria === 'Todo' && !($('buscar').value || '').trim() && GRUPOS_D.length ? 'flex' : 'none';
+  }
+  function abrirHist(n){
+    hG = n; hPos = 0;
+    abrir('capaHist'); mostrarHist();
+    cancelAnimationFrame(hRaf); hRaf = requestAnimationFrame(tickHist);
+  }
+  function mostrarHist(){
+    const g = GRUPOS_D[hG], i = g.items[hPos];
+    $('hTit').textContent = g.tit;
+    $('hNum').textContent = `${hPos + 1}/${g.items.length}`;
+    $('hImg').src = img(i.id, 900);
+    const n = g.items.length, muchas = n > 25;           // con muchas fotos, una sola barra de avance
+    $('hBarras').innerHTML = muchas ? '<i><b id="hB"></b></i>'
+      : g.items.map((_, k) => `<i><b style="width:${k < hPos ? 100 : 0}%" ${k === hPos ? 'id="hB"' : ''}></b></i>`).join('');
+    $('hInfo').innerHTML = [i.p && `<span class="pp">${fmt(i.p)}</span>`, i.t && `<span>${esc(i.t)}</span>`,
+      i.tl && `<span>· Talle ${esc(i.tl)}</span>`].filter(Boolean).join('');
+    hT0 = performance.now(); hPausa = false;
+    const V = vistas(); V[g.key] = Math.max(V[g.key] || 0, hPos + 1);
+    try { localStorage.setItem('va_hist', JSON.stringify(V)); } catch (e) {}
+    const sig = g.items[hPos + 1]; if (sig) new Image().src = img(sig.id, 900);   // precarga la siguiente
+  }
+  function tickHist(t){
+    if (!$('capaHist').classList.contains('abierta')) { pintarDestacadas(); return; }
+    if (!hPausa) {
+      const g = GRUPOS_D[hG], n = g.items.length, k = Math.min(1, (t - hT0) / DUR_H);
+      const b = $('hB'); if (b) b.style.width = (n > 25 ? ((hPos + k) / n) : k) * 100 + '%';
+      if (k >= 1) pasarHist(1);
+    }
+    hRaf = requestAnimationFrame(tickHist);
+  }
+  function pasarHist(d){
+    const g = GRUPOS_D[hG];
+    hPos += d;
+    if (hPos < 0) { if (hG > 0) { hG--; hPos = GRUPOS_D[hG].items.length - 1; } else hPos = 0; }
+    else if (hPos >= g.items.length) {
+      if (hG < GRUPOS_D.length - 1) { hG++; hPos = 0; } else { cerrar('capaHist'); return; }
+    }
+    mostrarHist();
+  }
+  function quieroDesdeHist(){
+    const c = GRUPOS_D[hG].items[hPos].c;
+    cerrar('capaHist'); setTimeout(() => abrirAgregar(c), 120);
+  }
+  (function(){                                  // tocar a la izquierda/derecha, mantener para pausar, deslizar abajo para cerrar
+    const z = () => $('hZona');
+    let x0 = 0, y0 = 0, t0 = 0;
+    document.addEventListener('pointerdown', e => {
+      if (!z().contains(e.target)) return;
+      x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); hPausa = true; hPausaDesde = t0;
+    });
+    document.addEventListener('pointerup', e => {
+      if (!z().contains(e.target) || !hPausa) return;
+      const dt = performance.now() - t0; hPausa = false; hT0 += performance.now() - hPausaDesde;
+      if (e.clientY - y0 > 90) { cerrar('capaHist'); return; }
+      if (Math.abs(e.clientX - x0) > 60) { pasarHist(e.clientX < x0 ? 1 : -1); return; }
+      if (dt < 300) pasarHist(e.clientX < window.innerWidth / 3 ? -1 : 1);
+    });
+  })();
+
   let galeria = [], gPos = 0;
   function ver(c){
     const i = porCodigo[c];
@@ -737,13 +915,16 @@
   const tablaDe = cat => norm(cat).startsWith('muj') ? TABLAS.mujer : norm(cat).startsWith('nin') ? TABLAS.nino : norm(cat).startsWith('beb') ? TABLAS.bebe : null;
   const sinTalle = cat => (DATA.sinTalle || []).includes(cat) || /^(free|lente|stock)/.test(norm(cat));
 
+  const tallesStock = i => String(i.tl || '').split(/\s*(?:\/|,|;|\s+o\s+|\s+y\s+)\s*/i).map(s => s.trim()).filter(Boolean);
+  const stockVarios = i => i && i.cat === 'Stock' && tallesStock(i).length > 1;
   function abrirAgregar(c){
     actual = porCodigo[c]; talleElegido = '';
     $('aImg').src = img(actual.id, 300);
     $('talleLibre').value = ''; $('color').value = '';
     const st = sinTalle(actual.cat);
-    $('zonaTalle').style.display = st ? 'none' : 'block';
+    $('zonaTalle').style.display = st && !stockVarios(actual) ? 'none' : 'block';
     $('linkGuia').style.display = st ? 'none' : 'block';
+    $('talleLibre').style.display = actual.cat === 'Stock' ? 'none' : 'block';
     $('errTalle').textContent = '';
     $('aTit').innerHTML = actual.cat === 'Hombre'
       ? '<span class="joya">💸</span><span>Billetera mata galán</span>'
@@ -752,8 +933,9 @@
     $('btnPedirYa').textContent = pedido.length ? `Pedir ahora (${pedido.length + 1} prendas) 🛍` : 'Pedir ahora 🛍';
     const esStock = actual.cat === 'Stock';
     $('aSub').textContent = esStock
-      ? [actual.tl && 'Talle ' + actual.tl, actual.p && fmt(actual.p), '⚡ Entrega ya'].filter(Boolean).join(' · ')
+      ? [stockVarios(actual) ? 'Elegí tu talle' : actual.tl && 'Talle ' + actual.tl, actual.p && fmt(actual.p), '⚡ Entrega ya'].filter(Boolean).join(' · ')
       : st ? (actual.p ? fmt(actual.p) : 'Free Shop 🛍') : 'Elegí talle y color';
+    if (actual.g) $('aSub').textContent += ' · ' + textoPara(actual.g, actual.cat);
     $('aDesc').textContent = actual.ds || ''; $('aDesc').style.display = actual.ds ? 'block' : 'none';
     $('color').style.display = esStock ? 'none' : 'block';          // es una prenda única: no hay que elegir nada
     $('color').placeholder = st ? 'Variante / color (opcional)' : 'Color (opcional)';
@@ -761,10 +943,11 @@
     abrir('capaAgregar');
   }
   function pintarTalles(){
-    const t = actual && tablaDe(actual.cat);
-    const opciones = t ? t.filas.map(f => f[0]) : TALLES;
+    const enStock = actual && actual.cat === 'Stock';
+    const t = actual && !enStock && tablaDe(actual.cat);
+    const opciones = enStock ? tallesStock(actual) : t ? t.filas.map(f => f[0]) : TALLES;
     $('talles').innerHTML = opciones.map(x =>
-      `<button class="chip ${x===talleElegido?'activo':''}" onclick="elegirTalle('${x}')">${x}</button>`).join('');
+      `<button class="chip ${x===talleElegido?'activo':''}" data-t="${esc(x)}" onclick="elegirTalle(this.dataset.t)">${esc(x)}</button>`).join('');
     $('tablaTalles').innerHTML = t ? `<div class="tabla-talles"><div class="tt-tit">${t.titulo}</div>
       <table><tr>${t.cols.map(c => `<th>${c}</th>`).join('')}</tr>
       ${t.filas.map(f => `<tr class="${f[0]===talleElegido?'sel':''}" onclick="elegirTalle('${f[0]}')">${f.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}
@@ -793,15 +976,17 @@
   }
 
   function talleOk(){
-    if (sinTalle(actual.cat) || $('talleLibre').value.trim() || talleElegido) return true;
+    if ((sinTalle(actual.cat) && !stockVarios(actual)) || $('talleLibre').value.trim() || talleElegido) return true;
     $('errTalle').textContent = '☝️ Elegí un talle para seguir';
     $('zonaTalle').scrollIntoView({ behavior: 'smooth', block: 'center' });
     $('talles').classList.remove('sacudir'); void $('talles').offsetWidth; $('talles').classList.add('sacudir');
     return false;
   }
   function sumarActual(){
-    if (actual.cat === 'Stock' && pedido.some(p => p.c === actual.c)) return;   // prenda única: no se repite
-    pedido.push({ c: actual.c, talle: actual.tl || $('talleLibre').value.trim() || talleElegido, color: actual.cat === 'Stock' ? '' : $('color').value.trim() });
+    if (actual.cat === 'Stock') {               // prenda única (o una por talle): no se repite
+      const talle = stockVarios(actual) ? talleElegido : (actual.tl || '');
+      if (!pedido.some(p => p.c === actual.c && p.talle === talle)) pedido.push({ c: actual.c, talle, color: '' });
+    } else pedido.push({ c: actual.c, talle: $('talleLibre').value.trim() || talleElegido, color: $('color').value.trim() });
     guardarPedido();
   }
   function agregar(){
@@ -863,8 +1048,12 @@
       .then(r => r.json())
       .then(d => {
         if (!d.ok) throw new Error();
-        pedido = []; guardarPedido(); pintar();
+        const tomadas = (d.tomadas || []).map(c => porCodigo[c]).filter(Boolean);
+        sacarStock(pedido);
+        pedido = []; guardarPedido(); pintar(); pintarDestacadas();
         $('listoTit').textContent = "¡Vamo' Arriba con ese pedido! 💪";
+        $('listoAviso').innerHTML = tomadas.length
+          ? `⚠️ ${tomadas.length === 1 ? 'Una prenda de Stock' : tomadas.length + ' prendas de Stock'} justo la pidió otra persona. Te avisamos por DM si se libera 🙏` : '';
         abrir('capaListo');
       })
       .catch(() => {
@@ -880,8 +1069,19 @@
     const { msg } = mensajePedido();
     copiar(msg);
     registrar({ i: pedido.map(p => ({ c: p.c, t: p.talle, col: p.color })), u: usuario });
-    pedido = []; guardarPedido(); pintar();
+    sacarStock(pedido);
+    pedido = []; guardarPedido(); pintar(); pintarDestacadas();
     mostrarPasos(msg);
+  }
+  function sacarStock(pedidos){                // prendas únicas: apenas las piden, dejan de verse (o se descuenta ese talle)
+    pedidos.forEach(p => {
+      const i = porCodigo[p.c]; if (!i || i.cat !== 'Stock') return;
+      const quedan = tallesStock(i).filter(t => t.toLowerCase() !== String(p.talle || '').toLowerCase());
+      if (tallesStock(i).length > 1 && quedan.length) i.tl = quedan.join(' / '); else i.fuera = true;
+    });
+    DATA.items = DATA.items.filter(i => !i.fuera);
+    if (!DATA.items.some(i => i.cat === 'Stock')) DATA.categorias = DATA.categorias.filter(c => c !== 'Stock');
+    pintarFiltros();
   }
   function registrar(datos){
     const url = API + '?reg=' + encodeURIComponent(JSON.stringify(datos));

@@ -155,6 +155,10 @@
       <select id="tipoTodas" class="sel"></select>
       <button class="chip" onclick="tipoATodas()">Aplicar</button>
     </div>
+    <div class="fila" id="filaPara" style="margin-top:8px;display:none">
+      <select id="paraTodas" class="sel"></select>
+      <button class="chip" onclick="paraATodas()">Aplicar</button>
+    </div>
     <p class="info">O completá precio y tipo de prenda debajo de cada foto. Lo amarillo es lo que falta.</p>
     <div class="fila" style="margin:-2px 0 10px">
       <span class="info" style="margin:0;flex:1">✨ <b>Fondo prolijo</b> (solo en las que elijas): fondo</span>
@@ -241,7 +245,7 @@
   const img = (id, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
   let CLAVE = localStorage.getItem('va_clave') || '';
   let CATS = [], TIPOS = [], cat = '', fotos = [], subiendo = false, diasLista = 3;
-  let TIPOS_FREE = [];
+  let TIPOS_FREE = [], CON_PARA = [];
   const esc = s => String(s || '').replace(/[&"<>]/g, c => ({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]));
 
   /* ---------- Ingreso ---------- */
@@ -253,7 +257,7 @@
       if (!d.ok) { $('loginError').textContent = 'Clave incorrecta.'; localStorage.removeItem('va_clave'); return; }
       CLAVE = c; localStorage.setItem('va_clave', c);
       localStorage.setItem('va_admin', '1');       // este navegador no suma visitas
-      CATS = d.categorias; TIPOS = d.tipos || []; TIPOS_FREE = d.tiposFree || []; cat = '';
+      CATS = d.categorias; TIPOS = d.tipos || []; TIPOS_FREE = d.tiposFree || []; CON_PARA = d.conPara || ['Mujer','Niño','Bebé','Hombre','Stock']; cat = '';
       pintarTipoTodas();
       $('login').style.display = 'none'; $('tabs').style.display = 'flex';
       pintarCats(); pintarRecientes(); tab('subir');
@@ -392,6 +396,9 @@
   }
   function elegirCat(c){
     const antes = cat; cat = c; pintarCats(); pintarTipoTodas();
+    $('filaPara').style.display = CON_PARA.includes(c) ? 'flex' : 'none';
+    $('paraTodas').innerHTML = '<option value="">Para quién (todas)…</option>' + opcionesPara().map(([v,t]) => `<option value="${v}">${t}</option>`).join('');
+    if (antes !== c) fotos.forEach(f => { if (f.estado !== 'ok' && f.para && !opcionesPara().some(o => o[0] === f.para)) f.para = ''; });
     if ((antes === 'Free Shop') !== (c === 'Free Shop'))     // cambian las opciones de tipo
       fotos.forEach(f => { if (f.estado !== 'ok' && !tiposCat().includes(f.tipo)) f.tipo = ''; });
     if (fotos.length) pintarFotos(); else actualizarPie();
@@ -415,7 +422,10 @@
         <select class="${f.tipo?'':'falta'}" onchange="fotos[${i}].tipo=this.value;this.classList.toggle('falta',!this.value)" ${f.estado==='ok'?'disabled':''}>
           <option value="">Tipo…</option>${tiposCat().map(t => `<option ${t===f.tipo?'selected':''}>${t}</option>`).join('')}
         </select>
-        ${cat === 'Stock' ? `<input class="txt talle" placeholder="Talle (ej: M, 38)" value="${esc(f.talle)}" oninput="fotos[${i}].talle=this.value" ${f.estado==='ok'?'disabled':''}>` : ''}
+        ${cat === 'Stock' ? `<input class="txt talle" placeholder="Talle: M / L / XL" value="${esc(f.talle)}" oninput="fotos[${i}].talle=this.value" ${f.estado==='ok'?'disabled':''}>` : ''}
+        ${CON_PARA.includes(cat) ? `<select class="para" onchange="fotos[${i}].para=this.value" ${f.estado==='ok'?'disabled':''}>
+          <option value="">Para…</option>${opcionesPara().map(([v,t]) => `<option value="${v}" ${v===f.para?'selected':''}>${t}</option>`).join('')}
+        </select>` : ''}
         <textarea class="desc" rows="2" placeholder="📝 Descripción" maxlength="300" oninput="fotos[${i}].desc=this.value" ${f.estado==='ok'?'disabled':''}>${esc(f.desc)}</textarea>`}
         ${i > 0 && f.estado !== 'ok' ? `<button class="unir ${f.extra ? 'on' : ''}" onclick="fotos[${i}].extra=!fotos[${i}].extra;pintarFotos()">
           ${f.extra ? '✓ Unida · separar' : '🔗 Es de la anterior'}</button>` : ''}
@@ -479,6 +489,15 @@
     fotos.forEach(f => { if (f.estado !== 'ok') f.precio = v; });
     pintarFotos();
   }
+  function opcionesPara(){                    // nena/nene para chicos, mujer/hombre para grandes, todo en Stock
+    const chicos = [['Nena','👧 Nena'],['Nene','👦 Nene']], grandes = [['Mujer','👩 Mujer'],['Hombre','👨 Hombre']];
+    const u = [['Unisex','⚥ Unisex']];
+    return ['Niño','Bebé'].includes(cat) ? chicos.concat(u) : ['Mujer','Hombre'].includes(cat) ? grandes.concat(u) : chicos.concat(grandes, u);
+  }
+  function paraATodas(){
+    const v = $('paraTodas').value; if (!v) return;
+    fotos.forEach(f => { if (f.estado !== 'ok') f.para = v; }); pintarFotos();
+  }
   function tipoATodas(){
     const v = $('tipoTodas').value; if (!v) return;
     fotos.forEach(f => { if (f.estado !== 'ok') f.tipo = v; });
@@ -527,7 +546,7 @@
     try {
       const data = await achicar(f.ia || f.file);
       const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ accion: 'subir', clave: CLAVE, cat, precio: f.precio, tipo: f.tipo, talle: cat === 'Stock' ? (f.talle || '') : '', desc: f.desc || '', de: de || '', data }) });
+        body: JSON.stringify({ accion: 'subir', clave: CLAVE, cat, precio: f.precio, tipo: f.tipo, talle: cat === 'Stock' ? (f.talle || '') : '', desc: f.desc || '', para: CON_PARA.includes(cat) ? (f.para || '') : '', de: de || '', data }) });
       const d = await r.json();
       if (!d.ok) throw new Error(d.error || 'error');
       f.estado = 'ok'; f.codigo = d.codigo; if (!de) recordarPrecio(f.precio);
