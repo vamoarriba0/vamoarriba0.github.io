@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Vamo' Arriba · Directo de Uruguay</title>
-<meta name="version" content="40">
+<meta name="version" content="41">
 <meta name="description" content="Ropa directo de Uruguay. Sin seña, envíos a todo el país.">
 <meta property="og:title" content="Vamo' Arriba · Directo de Uruguay 🇺🇾">
 <meta property="og:description" content="Mirá el catálogo y armá tu pedido. Sin seña.">
@@ -573,7 +573,7 @@
     'Alcohol':  ['alcohol','whisky','whiskey','vodka','gin','vino','licor','ron','bebida','bebidas','tequila','champagne'] 
   };
   const GRUPOS = [['Short','Pollera'], ['Buzo','Campera']];   // buscar uno trae también el otro
-  const SOLO_EN_SU_CATEGORIA = ['Free Shop'];                  // no aparece en "Todo", solo tocando su filtro
+  const SOLO_EN_SU_CATEGORIA = ['Stock', 'Free Shop'];         // no aparecen en "Todo", solo tocando su filtro (o buscando)
 
   function distancia(a, b){                    // cuántas letras hay que cambiar (errores de tipeo)
     const m = a.length, n = b.length, d = Array.from({length: m + 1}, (_, i) => [i]);
