@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Vamo' Arriba · Directo de Uruguay</title>
-<meta name="version" content="41">
+<meta name="version" content="42">
 <meta name="description" content="Ropa directo de Uruguay. Sin seña, envíos a todo el país.">
 <meta property="og:title" content="Vamo' Arriba · Directo de Uruguay 🇺🇾">
 <meta property="og:description" content="Mirá el catálogo y armá tu pedido. Sin seña.">
@@ -796,7 +796,9 @@
     return G.slice(0, 8);
   }
   function vistas(){ try { return JSON.parse(localStorage.getItem('va_hist') || '{}'); } catch (e) { return {}; } }
+  const CON_DESTACADAS = false;                 // círculos tipo historias arriba (apagados)
   function pintarDestacadas(){
+    if (!CON_DESTACADAS) { GRUPOS_D = []; $('destacadas').style.display = 'none'; return; }
     GRUPOS_D = armarGrupos();
     const V = vistas();
     $('destacadas').innerHTML = GRUPOS_D.map((g, n) => `
